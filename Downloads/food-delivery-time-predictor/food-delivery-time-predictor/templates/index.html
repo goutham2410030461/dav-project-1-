@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Delivery Time Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Food Delivery Time Predictor</h1>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#predict">Predict</a>
+        <a href="#method">Method</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="section container">
+      <h2>About the Project</h2>
+      <p>
+        Estimate delivery time using simple features like distance, order size, traffic and weather.
+        This demo uses a lightweight simulated model for academic presentation.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <h3>Distance</h3>
+          <p>Longer distance increases delivery time.</p>
+        </div>
+        <div class="card">
+          <h3>Order Size</h3>
+          <p>More items take longer to prepare and deliver.</p>
+        </div>
+        <div class="card">
+          <h3>Traffic & Weather</h3>
+          <p>Peak traffic and rainy weather add delays.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="predict" class="section alt">
+      <div class="container">
+        <h2>Try a Prediction</h2>
+        <form id="predictForm" class="grid">
+          <div class="field">
+            <label>Distance (km)</label>
+            <input type="number" name="distance" step="0.1" min="0" placeholder="e.g., 4.5" required />
+          </div>
+          <div class="field">
+            <label>Order Size (items)</label>
+            <input type="number" name="order_size" min="1" placeholder="e.g., 3" required />
+          </div>
+          <div class="field">
+            <label>Traffic Level</label>
+            <select name="traffic" required>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Weather</label>
+            <select name="weather" required>
+              <option>Clear</option>
+              <option>Rainy</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="submit">Predict Delivery Time</button>
+          </div>
+        </form>
+        <div id="result" class="result"></div>
+      </div>
+    </section>
+
+    <section id="method" class="section container">
+      <h2>Methodology (Summary)</h2>
+      <ol class="steps">
+        <li>Collect features (distance, items, traffic, weather).</li>
+        <li>Apply weighted formula to estimate delivery time.</li>
+        <li>Round result to user-friendly minutes.</li>
+      </ol>
+      <p class="note">Swap the simulated logic with your trained model later if needed.</p>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container">
+        <h2>Credits</h2>
+        <p>Developed by Goutham, Thanveesh, Anjan &amp; Nishanth</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; 2025 Food Delivery Time Predictor</small>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
